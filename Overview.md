@@ -4,14 +4,16 @@
 
 **AITaskScripted** - base class of all scripted nodes.
 
-# Behavior trees
+
+# Behavior Trees
 `AI/BehaviorTrees/Chimera/Soldier/Soldier.bt` - behavior tree of Soldiers.
 
 `AI/BehaviorTrees/Chimera/Group/Group.bt` - behavior tree of Groups.
 
+
 # Utility Component
 
-Utility component is the central part of our AI. It is attached to agents and decides what **action** agent is going to perform based on **priority** of actions.
+Utility component is the central part of our AI. It is attached to agents and decides what **action** agent is going to perform by choosing the action with highest **priority value**.
 
 **SCR_AIBaseUtilityComponent** - base utility component class.
 
@@ -19,9 +21,10 @@ Utility component is the central part of our AI. It is attached to agents and de
 
 **SCR_AIGroupUtilityComponent** - utility component of Groups.
 
+
 # Actions
 
-**Action** - higher level concept of AI logic (example: attack someone, investigate something). Each action has a corresponding behavior tree which runs when that action is being executed.
+**Action** - higher level concept of AI logic (example: attack someone, investigate something). Each action has a corresponding behavior tree which runs when that action is being executed. Different actions have different **priority** (float).
 
 **SCR_AIActionBase** - base Action class.
 
@@ -32,6 +35,7 @@ Utility component is the central part of our AI. It is attached to agents and de
 **Activity** - Action of a Group AI agent.
 
 **SCR_AIActivityBase** - base class for all Activities, extends SCR_AIActivityBase.
+
 
 # Messages
 Messages are sent between agents through **AICommunicationComponent**.
@@ -47,3 +51,25 @@ Messages typically have a **Reaction** class associated with them.
 **Danger events** are messages pushed from C++ side about some events in the world.
 
 **AIDangerEvent** is the danger event class, **EAIDangerEventType** are danger event types.
+
+
+# Everything Connected Together
+
+Many AI behaviors follow the following pattern:
+- A **Message** is received.
+
+Example: grenade has landed, we receive `AIDangerEvent` message with type `EAIDangerEventType.Danger_GrenadeLanding`.
+
+- Message **Reaction** is executed: `SCR_AIDangerReaction_GrenadeLanding`.
+
+- In the Reaction a new Behavior is created and added to **Utility** component:
+
+```
+SCR_AIMoveFromDangerBehavior behavior = new SCR_AIMoveFromDangerBehavior(utility, false, grenadePos);
+utility.AddAction(behavior);
+```
+
+- Utility component periodically chooses action with highest priority. Priority of MoveFromDanger is higher than most other behaviors, so this behavior is executed, and previous behavior is aborted.
+
+- Once the behavior tree associated with `SCR_AIMoveFromDangerBehavior` has finished running, it **completes** the action.
+- Completed action is removed from Utility Component, it chooses next action to execute, if there is any.

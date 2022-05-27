@@ -9,6 +9,16 @@
 
 `AI/BehaviorTrees/Chimera/Group/Group.bt` - behavior tree of Groups.
 
+# Utility Component
+
+Utility component is the central part of our AI. It is attached to agents and decides what **action** agent is going to perform based on **priority** of actions.
+
+**SCR_AIBaseUtilityComponent** - base utility component class.
+
+**SCR_AIUtilityComponent** - utility component of Soliders.
+
+**SCR_AIGroupUtilityComponent** - utility component of Groups.
+
 # Actions
 
 **Action** - higher level concept of AI logic (example: attack someone, investigate something). Each action has a corresponding behavior tree which runs when that action is being executed.
@@ -22,16 +32,6 @@
 **Activity** - Action of a Group AI agent.
 
 **SCR_AIActivityBase** - base class for all Activities, extends SCR_AIActivityBase.
-
-# Utility Component
-
-Utility component is the central part of our AI. It is attached to agents and decides what **action** agent is going to perform based on **priority** of actions.
-
-**SCR_AIBaseUtilityComponent** - base utility component class.
-
-**SCR_AIUtilityComponent** - utility component of Soliders.
-
-**SCR_AIGroupUtilityComponent** - utility component of Groups.
 
 # Messages
 Messages are sent between agents through **AICommunicationComponent**.

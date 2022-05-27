@@ -1,17 +1,15 @@
-# Terminology, overview of classes
-
-## Node & Task
+# Node & Task
 
 **Node, Task** - leaf nodes of behavior tree, they represent basic AI functionality (example: change stance, move, generate random number).
 
 **AITaskScripted** - base class of all scripted nodes.
 
-## Behavior trees
+# Behavior trees
 `AI/BehaviorTrees/Chimera/Soldier/Soldier.bt` - behavior tree of Soldiers.
 
 `AI/BehaviorTrees/Chimera/Group/Group.bt` - behavior tree of Groups.
 
-## Actions
+# Actions
 
 **Action** - higher level concept of AI logic (example: attack someone, investigate something). Each action has a corresponding behavior tree which runs when that action is being executed.
 
@@ -25,9 +23,9 @@
 
 **SCR_AIActivityBase** - base class for all Activities, extends SCR_AIActivityBase.
 
-## Utility Component
+# Utility Component
 
-Utility component is attached to agents and decides what **action** agent is going to perform based on **priority** of actions.
+Utility component is the central part of our AI. It is attached to agents and decides what **action** agent is going to perform based on **priority** of actions.
 
 **SCR_AIBaseUtilityComponent** - base utility component class.
 
@@ -35,7 +33,7 @@ Utility component is attached to agents and decides what **action** agent is goi
 
 **SCR_AIGroupUtilityComponent** - utility component of Groups.
 
-## Messages
+# Messages
 Messages are sent between agents through **AICommunicationComponent**.
 
 **SCR_AIMessageBase** - base class of AI messages.

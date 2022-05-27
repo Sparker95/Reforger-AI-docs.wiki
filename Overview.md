@@ -69,7 +69,12 @@ SCR_AIMoveFromDangerBehavior behavior = new SCR_AIMoveFromDangerBehavior(utility
 utility.AddAction(behavior);
 ```
 
-- Utility component periodically chooses action with highest priority. Priority of MoveFromDanger is higher than most other behaviors, so this behavior is executed, and previous behavior is aborted.
+- Utility component chooses periodically chooses the new behavior.
 
-- Once the behavior tree associated with `SCR_AIMoveFromDangerBehavior` has finished running, it **completes** the action.
+Utility Component periodically chooses action with highest priority. Priority of MoveFromDanger is higher than all other current behaviors, so this behavior is executed, and previous behavior and its behavior tree is aborted.
+
+- The behavior tree associated with the new behavior completes the action
+
+Once the behavior tree associated with `SCR_AIMoveFromDangerBehavior` has finished running, it **completes** the action through CompleteAction node in behavior tree.
+
 - Completed action is removed from Utility Component, it chooses next action to execute, if there is any.

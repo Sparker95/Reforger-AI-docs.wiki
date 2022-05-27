@@ -1,1 +1,1 @@
-Welcome to the Reforger-AI-docs wiki!
+Please use the navigation menu on the right!

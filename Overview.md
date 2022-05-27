@@ -60,7 +60,9 @@ Many AI behaviors follow the following pattern:
 
 Example: grenade has landed, we receive `AIDangerEvent` message with type `EAIDangerEventType.Danger_GrenadeLanding`.
 
-- Message **Reaction** is executed: `SCR_AIDangerReaction_GrenadeLanding`.
+- Message **Reaction** is executed.
+
+`SCR_AIDangerReaction_GrenadeLanding`.
 
 - In the Reaction a new Behavior is created and added to **Utility** component:
 
@@ -73,8 +75,8 @@ utility.AddAction(behavior);
 
 Utility Component periodically chooses action with highest priority. Priority of MoveFromDanger is higher than all other current behaviors, so this behavior is executed, and previous behavior and its behavior tree is aborted.
 
-- The behavior tree runs and completes the action
+- The behavior tree runs and completes or fails the action
 
 Once the behavior tree associated with `SCR_AIMoveFromDangerBehavior` has finished running, it **completes** the action through CompleteAction node in behavior tree.
 
-- Completed action is removed from Utility Component, it chooses next action to execute, if there is any.
+- Completed action is removed from Utility Component, it chooses next action to execute.

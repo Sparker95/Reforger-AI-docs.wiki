@@ -80,3 +80,5 @@ Utility Component periodically chooses action with highest priority. Priority of
 Once the behavior tree associated with `SCR_AIMoveFromDangerBehavior` has finished running, it **completes** the action through CompleteAction node in behavior tree.
 
 - Utility Component removes the completed action and chooses another action to execute.
+
+At this point there is probably still the remaining action which was interrupted by the event because it had lower priority.
